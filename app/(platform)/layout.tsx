@@ -2,6 +2,8 @@ import type { ReactNode } from 'react'
 import type { Metadata, Viewport } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import { Navbar } from '@/components/platform/navbar'
+import { ThemeProvider } from '@/components/platform/theme-provider'
+import { StarField } from '@/components/platform/star-field'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
@@ -12,13 +14,15 @@ export const metadata: Metadata = {
     default: 'Wonderland - Browser Gaming Platform',
     template: '%s | Wonderland',
   },
-  description: 'Play classic arcade games, compete on leaderboards, earn coins, and customize your profile with cosmetics.',
+  description: 'Play Space Jump and other classic arcade games, compete on leaderboards, earn coins, and customize your profile.',
 }
 
 export const viewport: Viewport = {
-  themeColor: '#08080c',
+  themeColor: '#08080f',
   width: 'device-width',
   initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 }
 
 export default function PlatformLayout({
@@ -27,12 +31,16 @@ export default function PlatformLayout({
   children: ReactNode
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} bg-background`}>
-      <body className="min-h-screen font-sans antialiased">
-        <Navbar />
-        <main className="pt-16">
-          {children}
-        </main>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+      <body className="min-h-screen bg-background font-sans antialiased">
+        <ThemeProvider>
+          <div className="space-bg" />
+          <StarField />
+          <Navbar />
+          <main className="relative pt-16">
+            {children}
+          </main>
+        </ThemeProvider>
       </body>
     </html>
   )
